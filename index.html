@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+    <title>정재욱 | 포트폴리오</title>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="#hero" class="nav-logo">정재욱</a>
+
+            <ul class="nav-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button type="button" class="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+            <button type="button" class="hamburger" aria-label="메뉴 열기">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <h1>안녕하세요, 정재욱입니다.</h1>
+            <p>전공을 공부 중인 꿈나무 개발자</p>
+            <a href="#projects" class="btn">프로젝트 보기</a>
+            <a href="#contact" class="btn">연락하기</a>
+        </section>
+
+        <!-- About: 사진 + 자기소개 -->
+        <section id="about" class="about">
+            <h2>About Me</h2>
+            <!-- alt = 사진이 안 보일 때 대신 읽히는 설명 (필수) -->
+            <img src="images/profile.jpg" alt="정재욱 프로필 사진" class="about-img">
+            <div class="about-text">
+                <p>안녕하세요! 전공을 공부하며 개발자를 꿈꾸고 있는 정재욱입니다.</p>
+                <p>C#, Python, C++, Java를 공부했고, 지금은 웹 개발을 배우고 있습니다.</p>
+            </div>
+        </section>
+
+        <!-- Skills: 기술 목록 → 순서 없는 목록 ul/li -->
+        <section id="skills" class="skills">
+            <h2>Skills</h2>
+            <ul class="skill-list">
+                <li>C#</li>
+                <li>Python</li>
+                <li>C++</li>
+                <li>Java</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+        </section>
+
+        <!-- Projects: 카드는 나중에 JS가 GitHub에서 받아서 채움 → 지금은 빈 칸 -->
+        <section id="projects" class="projects">
+            <h2>Projects</h2>
+            <div class="project-list"></div>
+        </section>
+
+        <!-- Contact: 문의 폼 -->
+        <section id="contact" class="contact">
+            <h2>Contact</h2>
+            <!-- novalidate = 브라우저 기본 검사를 끄고, 우리가 JS로 직접 검사하겠다는 뜻 -->
+            <form class="contact-form" novalidate>
+                <div class="form-group">
+                    <!-- label의 for 와 input의 id 가 같아야 서로 연결됨 -->
+                    <label for="name">이름</label>
+                    <input type="text" id="name" name="name">
+                    <p class="error-message"></p> <!-- 에러 문구가 들어갈 자리 -->
+                </div>
+
+                <div class="form-group">
+                    <label for="email">이메일</label>
+                    <input type="email" id="email" name="email">
+                    <p class="error-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">메시지</label>
+                    <textarea id="message" name="message" rows="5"></textarea>
+                    <p class="error-message"></p>
+                </div>
+
+                <button type="submit" class="btn">보내기</button>
+                <p class="form-success"></p> <!-- 성공 메시지가 들어갈 자리 -->
+            </form>
+        </section>
+    </main>
+    <footer class="footer">
+        <p>&copy; 2026 정재욱</p>
+        <a href="https://github.com/jjaeug" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+
+    <!-- 스크롤 탑 버튼: 나중에 JS로 300px 이상일 때만 보이게 함 -->
+    <button type="button" class="scroll-top" aria-label="맨 위로 이동">↑</button>
+</body>
+</html>
