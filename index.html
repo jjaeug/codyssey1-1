@@ -33,7 +33,7 @@
         </section>
 
         <!-- About: 사진 + 자기소개 -->
-        <section id="about" class="about">
+        <section id="about" class="about fade-in">
             <h2>About Me</h2>
             <!-- alt = 사진이 안 보일 때 대신 읽히는 설명 (필수) -->
             <img src="images/profile.jpg" alt="정재욱 프로필 사진" class="about-img">
@@ -44,7 +44,7 @@
         </section>
 
         <!-- Skills: 기술 목록 → 순서 없는 목록 ul/li -->
-        <section id="skills" class="skills">
+        <section id="skills" class="skills fade-in">
             <h2>Skills</h2>
             <ul class="skill-list">
                 <li>C#</li>
@@ -58,13 +58,23 @@
         </section>
 
         <!-- Projects: 카드는 나중에 JS가 GitHub에서 받아서 채움 → 지금은 빈 칸 -->
-        <section id="projects" class="projects">
+        <section id="projects" class="projects fade-in">
             <h2>Projects</h2>
-            <div class="project-list"></div>
+            <div class="project-list">
+                <article class="project-card">
+                    <h3>테스트 저장소 1</h3>
+                    <p>저장소 설명이 여기에 들어갑니다. 설명이 길어지면 세 줄까지만 보이도록 처리할 거예요.</p>
+                    <div class="project-meta">
+                        <span class="project-lang">JavaScript</span>
+                        <span class="project-stars">⭐ 5</span>
+                    </div>
+                    <a href="#" class="project-link">저장소 보기 →</a>
+                </article>
+            </div>
         </section>
 
         <!-- Contact: 문의 폼 -->
-        <section id="contact" class="contact">
+        <section id="contact" class="contact fade-in">
             <h2>Contact</h2>
             <!-- novalidate = 브라우저 기본 검사를 끄고, 우리가 JS로 직접 검사하겠다는 뜻 -->
             <form class="contact-form" novalidate>
