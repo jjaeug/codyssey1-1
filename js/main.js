@@ -188,3 +188,118 @@ form.addEventListener('submit', (event) => {
     successMsg.textContent = `${nameField.value.trim()}님, 메시지가 전송되었습니다! (연습용 폼이라 실제로 발송되지는 않아요)`;
     form.reset();
 });
+
+/* =====================================================
+   8. GitHub API 연동 → Projects 섹션
+   API 호출(이벤트) → status 변경(상태) → 카드/스피너/에러 그리기(화면)
+   ===================================================== */
+const GITHUB_USER = 'jjaeug';
+const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=30`;
+const projectList = document.querySelector('.project-list');
+
+// ★ 상태: 지금 Projects 섹션이 어떤 상황인지 한곳에 모아 둠
+//   status: 'loading'(요청 중) | 'success'(카드 표시) | 'empty'(저장소 0개) | 'error'(실패)
+let projectState = {
+    status: 'loading',
+    repos: [],
+    errorDetail: '',     // 에러일 때 덧붙일 안내 문구
+};
+
+// 상태를 바꾸고 → 곧바로 화면을 다시 그림 (React의 setState와 같은 생각)
+const setProjectState = (nextState) => {
+    projectState = { ...projectState, ...nextState };
+    renderProjects();
+};
+
+// 저장소 설명 같은 바깥 데이터를 innerHTML에 넣기 전에 특수문자를 무해하게 바꿈
+// (누군가 설명에 <script> 같은 걸 적어도 코드로 실행되지 않게 막는 안전장치)
+const escapeHtml = (text) =>
+    String(text)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+
+// 저장소 1개 → 카드 HTML 문자열 (템플릿 리터럴 + 구조분해 할당)
+const createCard = ({ name, description, language, stargazers_count: stars, html_url: url }) => `
+    <article class="project-card">
+        <h3>${escapeHtml(name)}</h3>
+        <p>${escapeHtml(description || '설명이 없습니다.')}</p>
+        <div class="project-meta">
+            <span class="project-lang">${escapeHtml(language || 'Etc')}</span>
+            <span class="project-stars">⭐ ${stars}</span>
+        </div>
+        <a href="${escapeHtml(url)}" class="project-link" target="_blank" rel="noopener">저장소 보기 →</a>
+    </article>
+`;
+
+// 상태(status)를 보고 화면을 그리는 함수
+const renderProjects = () => {
+    const { status, repos, errorDetail } = projectState;
+
+    if (status === 'loading') {
+        projectList.innerHTML = `
+            <div class="project-status">
+                <div class="spinner"></div>
+                <p>로딩 중...</p>
+            </div>`;
+    } else if (status === 'error') {
+        projectList.innerHTML = `
+            <div class="project-status">
+                <p>프로젝트를 불러올 수 없습니다.</p>
+                ${errorDetail ? `<p>${escapeHtml(errorDetail)}</p>` : ''}
+                <button type="button" class="btn retry-btn">다시 시도</button>
+            </div>`;
+    } else if (status === 'empty') {
+        projectList.innerHTML = `
+            <div class="project-status">
+                <p>표시할 프로젝트가 없습니다.</p>
+            </div>`;
+    } else {
+        // 성공: map으로 저장소 배열 → 카드 HTML 배열로 바꾸고, join으로 하나의 문자열로 합침
+        projectList.innerHTML = repos.map(createCard).join('');
+    }
+};
+
+// 데이터 가져오기 (fetch + async/await + try/catch)
+const loadProjects = async () => {
+    setProjectState({ status: 'loading', errorDetail: '' });     // 1) 로딩 상태
+
+    try {
+        const response = await fetch(API_URL);
+
+        // fetch는 404, 403 같은 응답도 "성공"으로 취급함 → ok를 직접 확인해서 에러로 던져야 함
+        if (!response.ok) {
+            const error = new Error(`요청 실패: HTTP ${response.status}`);
+            error.status = response.status;
+            throw error;
+        }
+
+        const repos = await response.json();
+        setProjectState({
+            status: repos.length === 0 ? 'empty' : 'success',    // 2) 빈 상태 or 성공 상태
+            repos,
+        });
+    } catch (error) {
+        console.error(error);
+        setProjectState({                                         // 3) 에러 상태
+            status: 'error',
+            repos: [],
+            errorDetail:
+                error.status === 403
+                    ? 'GitHub 요청 횟수 제한(1시간에 60회)에 걸렸을 수 있어요. 잠시 후 다시 시도해 주세요.'
+                    : '',
+        });
+    }
+};
+
+// [다시 시도] 버튼은 화면이 다시 그려질 때마다 새로 만들어지므로,
+// 버튼에 직접 연결하지 않고 부모(projectList)에 한 번만 연결함 (이벤트 위임)
+projectList.addEventListener('click', (event) => {
+    if (event.target.closest('.retry-btn')) {
+        loadProjects();
+    }
+});
+
+loadProjects();   // 페이지가 열리면 바로 시작

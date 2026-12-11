@@ -57,20 +57,10 @@
             </ul>
         </section>
 
-        <!-- Projects: 카드는 나중에 JS가 GitHub에서 받아서 채움 → 지금은 빈 칸 -->
+        <!-- Projects: 카드는 JS(main.js)가 GitHub API에서 받아서 채움 -->
         <section id="projects" class="projects fade-in">
             <h2>Projects</h2>
-            <div class="project-list">
-                <article class="project-card">
-                    <h3>테스트 저장소 1</h3>
-                    <p>저장소 설명이 여기에 들어갑니다. 설명이 길어지면 세 줄까지만 보이도록 처리할 거예요.</p>
-                    <div class="project-meta">
-                        <span class="project-lang">JavaScript</span>
-                        <span class="project-stars">⭐ 5</span>
-                    </div>
-                    <a href="#" class="project-link">저장소 보기 →</a>
-                </article>
-            </div>
+            <div class="project-list" aria-live="polite"></div>
         </section>
 
         <!-- Contact: 문의 폼 -->
