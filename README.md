@@ -3,9 +3,12 @@
 순수 HTML, CSS, JavaScript로 만든 반응형 포트폴리오 웹사이트입니다.
 외부 라이브러리 없이 **"이벤트 → 상태 변경 → 화면 업데이트"** 흐름을 직접 구현하는 것을 목표로 했습니다.
 
-## 배포 URL
+## 링크
 
-👉 **https://jjaeug.github.io/codyssey1-1/**
+| 구분 | URL |
+| --- | --- |
+| 배포 사이트 | https://jjaeug.github.io/codyssey1-1/ |
+| GitHub 저장소 | https://github.com/jjaeug/codyssey1-1 |
 
 ## 스크린샷
 
